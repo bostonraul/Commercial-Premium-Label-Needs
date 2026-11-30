@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Premium Labels Matrix</title>
+<meta name="description" content="Which labels, tests and certifications put Soul Agri products on the extra-premium buyer's table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, for a partner reading on his phone
+   IDEA a buyer's spec card deck: each label is a card with its proof stamped on it
+   PICTURE the deck itself, colour-coded by how the label is earned
+   COLOUR white, deep forest #12352a, gold #c8962e for premium, four soft proof colours
+   TYPE Figtree 800 + Figtree
+   LAYOUT phone: title, tabs, product chips, cards in one column; desktop: cards in a grid */
+:root{color-scheme:light;--bg:#fff;--ink:#14201b;--mut:#5b6862;--line:#e3e8e5;--forest:#12352a;--gold:#c8962e;--t:#dcebfa;--tk:#1d5ea8;--c:#ddf2e1;--ck:#1f7a3d;--b:#fcebcc;--bk:#9a6100;--p:#eadff5;--pk:#6a3fa0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.hero{background:var(--forest);color:#fff;padding:28px max(5vw,16px) 22px}
+.hero .in,.wrap{max-width:1100px;margin:0 auto}
+.kick{color:var(--gold);font-weight:600;font-size:14px;margin:0 0 6px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.claim{font-size:17px;max-width:60ch;margin:0;color:#e4efe9}
+.claim b{color:var(--gold)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.tabs,.chips,.types{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar,.types::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#f4f7f5;font:800 16px Figtree,sans-serif;color:var(--forest);cursor:pointer}
+.tab[aria-selected=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.bar>div{max-width:1100px;margin-left:auto;margin-right:auto}
+.chips{margin-top:8px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 15px Figtree,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--gold);background:#fbf3e3;color:#6b4c0f}
+.types{margin-top:8px}
+.tf{flex:none;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid transparent;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.tf[data-k=all]{background:#f4f7f5;color:var(--forest)}
+.tf[data-k=T]{background:var(--t);color:var(--tk)}.tf[data-k=C]{background:var(--c);color:var(--ck)}.tf[data-k=B]{background:var(--b);color:var(--bk)}.tf[data-k=P]{background:var(--p);color:var(--pk)}
+.tf[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{padding:18px max(5vw,16px) 40px}
+.note{border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:15px}
+.how{background:#f4f7f5;border:1px solid var(--line)}
+.how h2,.cav h2{font-size:17px;margin:0;font-weight:800;display:inline}
+summary{cursor:pointer;min-height:32px;margin-bottom:6px}
+.how ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.cav{background:#fff8ea;border:1px solid #efd9a8}
+.cav p{margin:0}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin:22px 0 4px}
+.ph h2{font-size:28px;line-height:1.1;margin:0;font-weight:800;color:var(--forest)}
+.ph span{color:var(--mut);font-size:14px}
+.intro{color:var(--mut);margin:0 0 12px;font-size:15px}
+.mix{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 0 14px;background:#eef2f0}
+.mix i{display:block;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 18px;position:relative;background:#fff;box-shadow:0 1px 2px rgba(18,53,42,.05)}
+.card::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 4px 4px 0;background:var(--k)}
+.card h3{font-size:18px;line-height:1.2;margin:0 0 8px;font-weight:800}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;margin-bottom:10px}
+.card dl{margin:0;display:grid;gap:6px}
+.card dt{font-size:13px;color:var(--mut);font-weight:600}
+.card dd{margin:0;font-size:15px}
+.empty{color:var(--mut);padding:20px 0}
+footer{border-top:1px solid var(--line);padding:18px max(5vw,16px) 32px;color:var(--mut);font-size:13px}
+footer .in{max-width:1100px;margin:0 auto}
+@media(min-width:900px){.notes{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.notes .note{margin:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<p class="kick">Soul Agri · for commercial review</p>
+<h1>Commercial Premium Labels Matrix</h1>
+<p class="claim">The tests, certifications and pledges that put each Soul Agri product on the <b>extra-premium buyer's table</b>: what each label is, and how it is earned.</p>
+</div></header>
+<nav class="bar" aria-label="Filters">
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="chips" id="chips"></div>
+<div class="types" id="types"></div>
+</nav>
+<main class="wrap">
+<div class="notes">
+<details class="note how" open><summary><h2>How to read this</h2></summary><ol>
+<li>Pick a category, then a product.</li>
+<li>Each card is one label a premium buyer pays more for.</li>
+<li>The colour shows how it is earned: <b style="color:var(--tk)">Test</b> (lab result per batch), <b style="color:var(--ck)">Certification</b> (third-party audit and logo), <b style="color:var(--bk)">Both</b>, or <b style="color:var(--pk)">Pledge + audit</b> (no global certifier; our published promise, checked independently).</li>
+<li>Tap a colour above to see only that kind.</li></ol></details>
+<details class="note cav" open><summary><h2>Caveat</h2></summary><p>Labels open the door to premium buyers; they do not guarantee a price. Buyers pay for the full stack (organic base, clean lab results, a credible story) proven batch after batch. Thresholds, fees and rules change: confirm each claim with the certifier or an accredited lab before printing it on a pack. Several labels take 1–3 years to earn.</p></details>
+</div>
+<div id="out"></div>
+</main>
+<footer><div class="in">Prepared for Soul Agri, Nov 2026, from public standards (USDA, EU, East African Community, FSSAI, Demeter, A Greener World, Smithsonian and others). Full risks, real-world examples and definitions are in the companion "Premium Labels: Detailed Guide".</div></footer>
+<script>
+{
+const D=[{"cat":"Dairy","intro":"Milk and products made from it. All rest on the same herd: what the cows eat, how they live and how clean the milk is.","products":[{"name":"Milk","rows":[["Organic","C","EU Organic, USDA Organic or East African Organic (EAOPS / Kilimohai mark)","Accredited organic certifier (e.g. Ugocert, Control Union, Ecocert)"],["Biodynamic","C","Demeter","Demeter International / national Demeter body"],["Regenerative","C","Regenerative Organic Certified (ROC); Land to Market (EOV)","Regenerative Organic Alliance; Savory Institute"],["100% grass-fed, no silage","B","AGA Grassfed or Certified Grassfed by AGW + fatty-acid test (omega-3, CLA)","American Grassfed Association / A Greener World + accredited lab"],["High animal welfare","C","Animal Welfare Approved (AGW); Certified Humane","A Greener World; Humane Farm Animal Care"],["Slaughter-free (Ahimsa)","P","Published lifetime-care pledge, herd register, annual audit","Independent auditor (no global certifier exists)"],["Calf stays with mother; natural breeding; horns kept","P","Herd and breeding records audited (horns also covered by Demeter)","Independent auditor; Demeter"],["No hormones, no antibiotic residues","T","Antibiotic residue screen per batch (hormone ban covered by organic)","Accredited lab"],["A2/A2","T","DNA genotype of every cow + A1 beta-casein test of milk","Genetics lab; dairy lab"],["Very clean milk","T","Somatic cell count (SCC) and total plate count (TPC) per batch","Accredited lab or in-house analyser checked by lab"],["Pathogen-free","T","E. coli, coliforms, Salmonella, Listeria, Staph aureus","ISO 17025 accredited lab"],["Aflatoxin-free","T","Aflatoxin M1","Accredited lab"],["Rich in fat and protein","T","Fat, protein, solids-not-fat (SNF)","Milk analyser + accredited lab"],["Gently processed","P","Low-temperature / vat pasteurised, non-homogenised, glass bottle; plant audit","Food-safety auditor"],["Certified safe plant","C","HACCP; ISO 22000 / FSSC 22000; UNBS Q-mark; DDA licence","Certification body; UNBS; Dairy Development Authority"],["Traceable to the cow","P","QR code linking each bottle to herd, pasture and lab report","Own system, audited"]]},{"name":"Ghee","rows":[["Organic","C","EU / USDA / EAOPS organic; India NPOP for Indian market","Accredited organic certifier"],["Grass-fed","B","AGA or AGW grassfed (source herd) + fatty-acid and carotene test","AGA / A Greener World + lab"],["A2 ghee","T","A2/A2 herd DNA records + A1 test of milk","Genetics and dairy lab"],["Pure milk fat (no vegetable fat)","T","BR reading, RM value, Polenske value, Baudouin test, phytosterol test","Accredited lab"],["Fresh and stable","T","Moisture, free fatty acids (FFA), peroxide value","Accredited lab"],["Graded","C","AGMARK Special grade (India)","Directorate of Marketing & Inspection, India"],["Traditional bilona (curd-churned)","P","Process records, plant audit","Independent auditor"],["Halal / Kosher","C","Halal certificate (for Gulf); Kosher","Uganda Halal Bureau or GCC-recognised body; Kosher agency"],["Residue-free","T","Pesticides, antibiotics, aflatoxin M1","Accredited lab"],["Certified safe plant","C","HACCP; FSSC 22000; UNBS Q-mark","Certification body; UNBS"]]},{"name":"Paneer","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["From premium milk (A2, grass-fed)","B","Milk-lot traceability + A2 test","Own records + lab"],["Pure milk (no starch, no vegetable fat)","T","Starch (iodine) test, fat in dry matter, BR of extracted fat","Accredited lab"],["Microbially safe","T","Coliforms, E. coli, Listeria, Staph aureus, yeast and mould","Accredited lab"],["No preservatives","T","Sorbate and benzoate screen","Accredited lab"],["Acid-set, no animal rennet","P","Process declaration, plant audit","Independent auditor"],["Certified safe plant","C","HACCP; ISO 22000 / FSSC 22000; UNBS Q-mark","Certification body; UNBS"]]},{"name":"Curd & yoghurt","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Live cultures","T","Live culture count (cfu/g) at end of shelf life","Accredited lab"],["High protein","T","Protein per 100 g","Accredited lab"],["No added sugar, no thickeners","T","Sugar profile; additive screen","Accredited lab"],["Microbially safe","T","Coliforms, E. coli, yeast and mould","Accredited lab"],["From A2 / grass-fed milk","B","Milk-lot traceability + A2 test","Own records + lab"],["Certified safe plant","C","HACCP; FSSC 22000; UNBS Q-mark","Certification body; UNBS"]]},{"name":"Butter","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Grass-fed (naturally yellow)","B","Grass-fed certification + carotene and fatty-acid test","Certifier + lab"],["Cultured (fermented cream)","P","Process records","Independent auditor"],["Correct composition","T","Milk fat, moisture, salt","Accredited lab"],["Pure milk fat","T","BR reading, RM value","Accredited lab"],["Certified safe plant","C","HACCP; FSSC 22000; UNBS Q-mark","Certification body; UNBS"]]}]},{"cat":"Agro-processing products","intro":"Products from the syntropic farm and the 9,000 sq ft processing facility.","products":[{"name":"Coffee","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Bird Friendly (shade-grown)","C","Smithsonian Bird Friendly","Smithsonian-approved inspection agency"],["Ethical trade","C","Rainforest Alliance; Fairtrade","Rainforest Alliance; Fairtrade International / FLOCERT"],["Regenerative","C","Regenerative Organic Certified","Regenerative Organic Alliance"],["Specialty grade","T","SCA cupping score (80+) by licensed Q-grader; green defect count","Licensed Q-grader / CQI"],["Deforestation-free (EU)","B","EUDR plot geolocation + due-diligence statement; satellite check","EU importer; verification provider"],["Safe","T","Ochratoxin A; pesticide residues (MRL)","Accredited lab"],["Single estate, traceable","P","Lot records, QR","Own system, audited"]]},{"name":"Cocoa","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Bird Friendly cocoa","C","Smithsonian Bird Friendly (cocoa)","Smithsonian-approved agency"],["Ethical trade","C","Fairtrade; Rainforest Alliance","Fairtrade / FLOCERT; Rainforest Alliance"],["Fine flavour","T","Cut test; sensory panel (e.g. Cocoa of Excellence)","Cocoa lab; expert panel"],["Low cadmium and heavy metals","T","Cadmium, lead","Accredited lab"],["Deforestation-free (EU)","B","EUDR geolocation + due diligence","EU importer; verifier"],["Regenerative","C","Regenerative Organic Certified","Regenerative Organic Alliance"]]},{"name":"Honey","rows":[["Organic","C","EU / USDA / EAOPS organic (forage radius rules)","Accredited organic certifier"],["Authentic (no added sugar)","T","13C isotope test (EA/LC-IRMS); NMR profiling","Specialist honey lab (e.g. Eurofins, Intertek)"],["Raw, unheated","T","HMF; diastase activity","Accredited lab"],["Origin (monofloral or forest)","T","Pollen analysis","Specialist lab"],["Residue-free","T","Antibiotics, pesticides","Accredited lab"],["Traceable origin","C","True Source Certified","True Source Honey programme"],["Halal","C","Halal certificate","Halal body"]]},{"name":"Essential oils","rows":[["Organic","C","EU / USDA organic; COSMOS (for cosmetics)","Accredited certifier; Ecocert / Soil Association"],["Pure and genuine","T","GC-MS profile against ISO oil standard; refractive index, specific gravity","Accredited essential-oil lab"],["Safety documents","P","Safety Data Sheet; IFRA certificate; allergen declaration","Producer, from lab data"],["EU registration","C","REACH registration (above 1 t/year) via Only Representative","EU Only Representative"],["Residue-free","T","Pesticides, heavy metals","Accredited lab"],["Single estate","P","Batch records, QR","Own system"]]},{"name":"Jaggery","rows":[["Organic","C","EU / USDA / EAOPS organic; NPOP for India","Accredited organic certifier"],["Chemical-free (no sulphur, no hydros)","T","Sulphur dioxide; sodium hydrosulphite absent","Accredited lab"],["Quality","T","Sucrose, moisture, ash, insoluble matter","Accredited lab"],["Heavy-metal safe","T","Lead and other metals","Accredited lab"],["Certified safe plant","C","HACCP; FSSC 22000; UNBS Q-mark","Certification body; UNBS"],["Traditional open-pan","P","Process records","Independent auditor"]]},{"name":"Powders (moringa, turmeric, beetroot)","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Nutrient content","T","Protein, iron, vitamins; curcumin % for turmeric","Accredited lab"],["Microbially safe","T","Total plate count, yeast and mould, Salmonella, E. coli","Accredited lab"],["Heavy metals and pesticides","T","Lead, cadmium, arsenic, mercury; multi-residue pesticides","Accredited lab"],["Low-temperature dried","P","Drying logs, plant audit","Independent auditor"],["Not irradiated","T","Irradiation detection test","Accredited lab"],["Non-GMO, Halal, Kosher","C","Non-GMO Project; Halal; Kosher","Respective bodies"]]},{"name":"Cold-pressed oils (soybean, sunflower)","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Cold or wood pressed","P","Press temperature logs, plant audit","Independent auditor"],["Fresh and stable","T","Acid value (FFA), peroxide value","Accredited lab"],["Pure (not blended)","T","Fatty-acid profile by GC","Accredited lab"],["Non-GMO","B","Non-GMO Project Verified + PCR GMO test (soy is high-risk)","Non-GMO Project; lab"],["Residue and aflatoxin-free","T","Pesticides, aflatoxin","Accredited lab"]]},{"name":"Vacuum-fried snacks","rows":[["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Low oil","T","Fat content per 100 g","Accredited lab"],["Low acrylamide","T","Acrylamide","Accredited lab"],["Clean label","T","Additive and preservative screen","Accredited lab"],["Gluten-free","B","Gluten test; gluten-free certificate","Lab; GF certifier"],["Certified safe plant","C","HACCP; FSSC 22000 or BRCGS","Certification body"]]},{"name":"Ripened fruit (mango, banana, avocado)","rows":[["Naturally ripened, carbide-free","B","Lab screen for carbide residues (arsenic, phosphorus) + harvest and ripening records","Accredited lab + independent auditor"],["Safely ripened (ethylene ≤100 ppm, no contact)","P","Ripening-chamber logs to FSSAI ethylene ripening procedure","Independent auditor; food regulator inspection"],["No synthetic wax or coating","B","Coating / wax residue test + process declaration","Accredited lab + auditor"],["No post-harvest fungicide dip","T","Residue test for post-harvest fungicides (e.g. carbendazim, thiabendazole, imazalil)","Accredited lab"],["Fruit-fly treated for export","C","Hot water treatment (HWT) or vapour heat treatment (VHT) certificate + phytosanitary certificate","Approved treatment facility; MAAIF plant protection"],["Sweet and mature","T","Brix (sugar %) reading; dry matter for avocado","Packhouse QC + lab"],["Origin-protected variety","C","Geographical Indication (GI) where one exists","National GI registry"]]},{"name":"Fresh fruit & nuts: export basics","rows":[["Good farm practice","C","GlobalG.A.P.","GlobalG.A.P. approved certifier"],["Organic","C","EU / USDA / EAOPS organic","Accredited organic certifier"],["Residue-safe","T","Multi-residue pesticide test vs buyer MRLs","Accredited lab"],["Plant health","C","Phytosanitary certificate per shipment","MAAIF (national plant protection)"],["Ripeness and grade","T","Dry-matter maturity test (avocado); size and defect grading","Lab / packhouse QC"],["Aflatoxin-free nuts","T","Aflatoxin B1 and total","Accredited lab"],["Ethical trade","C","Fairtrade; Rainforest Alliance","Fairtrade / FLOCERT; Rainforest Alliance"]]}]}];
+const TY={T:["Test","var(--t)","var(--tk)"],C:["Certification","var(--c)","var(--ck)"],B:["Both","var(--b)","var(--bk)"],P:["Pledge + audit","var(--p)","var(--pk)"]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={c:0,p:0,t:"all"};
+try{const s=JSON.parse(localStorage.getItem("plm")||"null");if(s&&D[s.c]&&D[s.c].products[s.p])st=s}catch(e){}
+const tabs=document.getElementById("tabs"),chips=document.getElementById("chips"),types=document.getElementById("types"),out=document.getElementById("out");
+function save(){try{localStorage.setItem("plm",JSON.stringify(st))}catch(e){}}
+function draw(){
+  tabs.innerHTML=D.map((c,i)=>`<button class="tab" role="tab" aria-selected="${i===st.c}" data-i="${i}">${esc(c.cat)}</button>`).join("");
+  const C=D[st.c];
+  chips.innerHTML=C.products.map((p,i)=>`<button class="chip" aria-pressed="${i===st.p}" data-i="${i}">${esc(p.name)}</button>`).join("");
+  const P=C.products[st.p];
+  const cnt=k=>P.rows.filter(r=>r[1]===k).length;
+  types.innerHTML=[["all","All · "+P.rows.length]].concat(Object.keys(TY).map(k=>[k,TY[k][0]+" · "+cnt(k)])).map(([k,l])=>`<button class="tf" data-k="${k}" aria-pressed="${st.t===k}">${esc(l)}</button>`).join("");
+  const rows=P.rows.filter(r=>st.t==="all"||r[1]===st.t);
+  const mix=Object.keys(TY).map(k=>`<i title="${TY[k][0]}" style="width:${cnt(k)/P.rows.length*100}%;background:${TY[k][2]}"></i>`).join("");
+  out.innerHTML=`<div class="ph"><h2>${esc(P.name)}</h2><span>${esc(C.cat)} · ${P.rows.length} premium labels</span></div>
+  <p class="intro">${esc(C.intro)}</p><div class="mix" aria-hidden="true">${mix}</div>
+  ${rows.length?`<div class="grid">${rows.map(r=>`<article class="card" style="--k:${TY[r[1]][2]}"><h3>${esc(r[0])}</h3><span class="badge" style="background:${TY[r[1]][1]};color:${TY[r[1]][2]}">${TY[r[1]][0]}</span><dl><dt>${r[1]==="T"?"Test":r[1]==="C"?"Certificate":r[1]==="B"?"Certificate and test":"Proof"}</dt><dd>${esc(r[2])}</dd><dt>Issued by</dt><dd>${esc(r[3])}</dd></dl></article>`).join("")}</div>`:`<p class="empty">No labels of this kind for ${esc(P.name)}. Tap "All".</p>`}`;
+  save();
+}
+tabs.onclick=e=>{const b=e.target.closest("button");if(!b)return;st={c:+b.dataset.i,p:0,t:"all"};draw();tabs.querySelector('[aria-selected=true]').scrollIntoView({inline:"nearest",block:"nearest"})};
+chips.onclick=e=>{const b=e.target.closest("button");if(!b)return;st.p=+b.dataset.i;st.t="all";draw();chips.children[st.p].scrollIntoView({inline:"center",block:"nearest"});out.scrollIntoView({behavior:"smooth",block:"start"})};
+types.onclick=e=>{const b=e.target.closest("button");if(!b)return;st.t=b.dataset.k;draw()};
+draw();
+}
+</script>
+</body>
+</html>
